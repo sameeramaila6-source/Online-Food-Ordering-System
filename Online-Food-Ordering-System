@@ -1,0 +1,30 @@
+import React, { useState } from "react";
+import "./App.css";
+function App() {
+  const [cart, setCart] = useState([]);
+  const foods = [
+    { name: "Pizza", price: 150 },
+    { name: "Burger", price: 100 },
+    { name: "Biryani", price: 180 }
+  ];
+  return (
+    <div>
+      <h1>Online Food Ordering</h1>
+      <h2>Food Menu</h2>
+      {foods.map((food, i) => (
+        <div key={i}>
+          <h3>{food.name} - ₹{food.price}</h3>
+          <button onClick={() => setCart([...cart, food])}>
+            Add to Cart
+          </button>
+        </div>
+      ))}
+      <h2>My Cart</h2>
+      {cart.map((item, i) => (
+        <p key={i}>{item.name} - ₹{item.price}</p>
+      ))}
+      <h3>Total: ₹{cart.reduce((s, f) => s + f.price, 0)}</h3>
+    </div>
+  );
+}
+export default App;
